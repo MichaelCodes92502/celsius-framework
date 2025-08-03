@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <iomanip>
 
@@ -6,27 +7,28 @@ const int min_farenheit = 0;
 const int max_farenheit = 20;
 
 //get celsius
-double get_celsius(int double farenheit)
-return(5.0/9.0 * (farenheit - 32)
-
+double get_celsius(int farenheit) {
+    return (5.0/9.0 * (farenheit - 32));
+}
 
 //table header print
-void print_table_header()
-std::cout << "celsius Temperature table/n";
-std::cout << std::setw(10)<< "Farenheit"<< std::setw(15) << "Celsius" << "celsius" << "/n"
-  std::<<"------------------------------------------/n";
+void print_table_header() {
+    std::cout << "Celsius Temperature Table\n";
+    std::cout << std::setw(10) << "Farenheit" << std::setw(15) << "Celsius" << "\n";
+    std::cout << "------------------------------------------\n";
+}
 
-int main(){
-printTableHeader();
+int main() {
+    print_table_header();
 
-  //loop through farenheit
-  for(int farenheit = min_farenheit; farenheit <= max_farenheit; farenheit++)
+    //loop through farenheit
+    for(int farenheit = min_farenheit; farenheit <= max_farenheit; farenheit++) {
+        //calculate celsius
+        double celsius = get_celsius(farenheit);
 
-    //calculate celsius
-    double celsius = get_celsius(farenheit);
+        //print farenheit and celsius
+        std::cout << std::setw(10) << farenheit << std::setw(15) << celsius << "\n";
+    }
 
-   //print farenheit and celsius
-   std::cout << std::setw(10) << farenheit << std::setw(15) << celsius << "/n";
-
-  return 0;
-  
+    return 0;
+}
